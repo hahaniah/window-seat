@@ -17,13 +17,66 @@ let plants = [
     {type: 'fern', stage: 5, spot: 6},
 ];
 
+let day =1;
+let time = 7 *60;
+const DAY_START = 7 * 60;
+const SUNSET = 18 * 60;
+const DAY_END = 22 * 60;
+
+function formatTime(t) {
+    let h = Math.floor(t/60);
+    const m = t% 60;
+    const ampm = h >= 12? 'PM' : 'AM';
+     h = h % 12 || 12;
+    return h + ':' + String(m).padStart(2, '0') + ' '+ ampm;
+}
+function getSun() {
+    if (time>= SUNSET) return { p: 1, strength: 0, center: 0.9};
+    const p = (time - DAY_START) / (SUNSET - DAY_START);
+    return {
+        p: p,
+        strength: 0.3 + 0.7 * Math.sin(p*Math.PI),
+        center: 0.1 + p * 0.8,
+    };
+}
+function spotLight(s) {
+    const sun = getSun();
+    if (sun.strength <= 0) return 0;
+
+    const px = s.x + 60;
+    const py = s.y + 75;
+    const t = (py - 70) /662;
+
+    const topL = 60, topR = 303;
+    const botL = 60 + (sun.center - 0.15) * 640;
+    const botR = 60 + (sun.center + 0.15) * 640;
+
+    const left = topL + (botL - topL) * t;
+    const right = topR + (botR - topR) * t;
+
+    if (px > left && px <right) return Math.round(100 * sun.strength);
+    if (s.where === 'sill') return Math.round(35 * sun.strength); 
+    return 10;
+
+    const room = document.getElementById('room');
+    const beam = document.getElementById('sunbeam');
+    const sunDot = document.getElementById('sun-dot');
+
+}
 const room = document.getElementById('room');
 
+
 function drawRoom() {
-    room.querySelectorAll('.spot, .plant').forEach(el.remove());
+      room.querySelectorAll('.spot, .plant, .light-tag').forEach(el => el.remove());
 
     spots.forEach((s,i) => {
         const p = plants.find(pl => pl.spot === i);
+        const tag = document.createElement('div');
+        tag.className = 'light-tag';
+        tag.textContent = 'light' + spotLight(s);
+        tag.style.left = s.x + 'px';
+        tag.style.top = (s.y + 152) + 'px';
+        room.appendChild(tag);
 
     if (!p) {
         const empty = document.createElement('div');
