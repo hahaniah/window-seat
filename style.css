@@ -116,3 +116,37 @@ body {
     border: 2px dashed rgba (0,0,0, 0.15);
     border-radius: 12px;
 }
+.plant.sad { filter: saturate(0.3) brightness(0.85); transform: rotate(-4deg); }
+.plant.picked { outline: 3px dashed #263022; outline-offset: 4px;}
+
+#panel h2 { margin: 0 0 4px;}
+.small { margin: 0 0 16px; font-size: 13px; color: #6a7562;}
+.stat { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; font-weight: bold; }
+.stat span:first-child { width: 50px; }
+.stat span:last-child { width: 30px; text-align: right; }
+.bar { flex-grow: 1; height: 12px; background: #e7e1cf; border-radius:6px; overflow: hidden; }
+.bar div { height: 100%; }
+
+.btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+}
+.btns button {
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: #e7e1cf;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btns button:hover {background: #d9d1ba;}
+#btn-water { background: #4f8fd6; color: white;}
+
+.spot.can-move {
+    border-color: #5c8a3a;
+    background: rgba (92, 138, 58, 0.15);
+    cursor: pointer;
+}
+.plant.dead {filter: grayscale(1) brightness(0.7); transform: rotate(-8deg); }
