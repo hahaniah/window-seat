@@ -232,3 +232,35 @@ body {
   color: white;
   font-size: 17px;
 }
+.popup {
+  position: absolute;
+  transform: translateX(-50%);
+  font-weight: bold;
+  font-size: 16px;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 white;
+  pointer-events: none;
+  z-index: 20;
+  animation: floatUp 1.2s ease-out forwards;
+}
+@keyframes floatUp {
+  from { opacity: 1; margin-top: 0;}
+  ro { opacity: 0; margin-top: -50px; }
+}
+.plant.happy {
+  transform-origin: 50% 100%;
+  animation: sway 3s ease-in-out infinite;
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%      { transform: rotate(1.5deg); }
+}
+.plant.bounce {
+  transform-origin: 50% 100%;
+  animation: bounce 0.4s ease-out;
+}
+@keyframes bounce {
+  0% { transform: scale(1, 1); }
+  40% { transform: scale (1.08, 0.92); }
+  100% { transform: scale(1,1); }
+}
